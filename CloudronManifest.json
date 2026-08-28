@@ -1,0 +1,27 @@
+{
+  "id": "io.devlikeapro.waha",
+  "manifestVersion": 2,
+  "version": "1.0.0",
+  "title": "WAHA - WhatsApp HTTP API",
+  "description": "Gateway REST para automacao de WhatsApp. Integra com n8n para envio e recebimento de mensagens.",
+  "author": "devlikeapro",
+  "tags": ["whatsapp", "messaging", "api"],
+  "categories": ["utilities", "communication"],
+  "website": "https://waha.devlike.pro",
+  "documentation": "https://waha.devlike.pro/docs",
+  "source": "https://github.com/devlikeapro/waha",
+  "dockerImage": "devlikeapro/waha:latest",
+  "ports": [
+    { "tcp": 3000, "containerPort": 3000, "title": "HTTP" }
+  ],
+  "volumes": [
+    { "container": "/app/.sessions" }
+  ],
+  "healthCheck": {
+    "type": "http",
+    "path": "/ping"
+  },
+  "memoryLimit": 1073741824,
+  "restartPolicy": "on-failure",
+  "postSetupMessage": "Abra o dashboard, inicie a sessao 'default' e escaneie o QR code com o WhatsApp dedicado."
+}
